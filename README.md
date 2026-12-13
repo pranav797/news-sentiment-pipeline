@@ -11,6 +11,8 @@ around each name right now, and where is it shifting sharply?**
 **Live dashboard:** [pranav797.github.io/news-sentiment-pipeline](https://pranav797.github.io/news-sentiment-pipeline/)
 (a static site on GitHub Pages, rebuilt every 30 minutes; it never sleeps)
 
+![Dashboard: AAPL price and hourly headline sentiment, all-time view](docs/dashboard.png)
+
 ---
 
 ## Problem
