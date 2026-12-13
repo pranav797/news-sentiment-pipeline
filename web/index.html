@@ -6,78 +6,89 @@
 <title>Market Sentiment Radar</title>
 <meta name="description" content="Near-real-time news sentiment for 200 large caps, aligned with intraday prices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@{{PLOTLY_VERSION}}/plotly.min.js"></script>
 <style>
 :root {
-  --bg: #0A0E1A; --panel: #121A2E; --side: #0D1324; --line: #1E2A45; --head: #16203A;
-  --text: #E2E8F0; --muted: #94A3B8; --cyan: #22D3EE; --green: #34D399; --red: #FB7185;
-  --amber: #FBBF24; --violet: #A78BFA; --link: #67E8F9;
+  --bg: #0A0A0A; --panel: #101010; --side: #0C0C0C; --line: #242424; --head: #141414;
+  --rule: #3A3122; --text: #ECE9E2; --muted: #8F8A80; --gold: #C9A54C; --green: #7FB77E; --red: #D46A5E;
+  --link: #D9BC6A; --display: Manrope, Inter, system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 Inter, system-ui, sans-serif; }
 a { color: var(--link); }
 .layout { display: grid; grid-template-columns: 290px 1fr; min-height: 100vh; }
-aside { background: var(--side); border-right: 1px solid var(--line); padding: 20px 18px; }
-main { padding: 24px 28px; min-width: 0; }
+aside { background: var(--side); border-right: 1px solid var(--rule); padding: 26px 20px; }
+main { padding: 0 36px 32px; min-width: 0; }
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; }
-  aside { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px; }
-  main { padding: 16px; }
+  aside { border-right: 0; border-bottom: 1px solid var(--rule); padding: 18px 16px; }
+  main { padding: 0 16px 24px; }
 }
-h2, h3, h4 { font-family: "Space Grotesk", sans-serif; margin: 0; }
-aside h2 { font-size: 1.1rem; margin-bottom: 14px; }
-label.f { display: block; color: var(--muted); font-size: .8rem; margin: 16px 0 6px; }
+h2, h3, h4 { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; margin: 0; }
+aside h2 { font-size: 1.35rem; color: var(--gold); margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+label.f { display: block; color: var(--muted); font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; margin: 18px 0 8px; }
 .pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.pill { background: var(--head); color: var(--text); border: 1px solid var(--line); border-radius: 999px;
-  padding: 4px 10px; font: inherit; font-size: .8rem; cursor: pointer; }
-.pill[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); background: rgba(34,211,238,.1); }
-select, input[type=range], input[type=search] { width: 100%; }
-select, input[type=search] { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
-  padding: 8px; font: inherit; }
-.seg { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.seg .pill { flex: 1; border: 0; border-radius: 0; background: transparent; padding: 6px 0; }
-.check { display: flex; gap: 8px; align-items: center; margin-top: 16px; font-size: .9rem; }
-.note { color: var(--muted); font-size: .78rem; margin-top: 18px; }
-.hero { padding: 22px 26px; border-radius: 16px; border: 1px solid var(--line); margin-bottom: 10px;
-  background: radial-gradient(120% 160% at 0% 0%, rgba(34,211,238,.2) 0%, rgba(167,139,250,.12) 40%, rgba(10,14,26,0) 72%), #0F1628; }
-.hero h1 { margin: 0; font: 700 2.1rem/1.15 "Space Grotesk", sans-serif;
-  background: linear-gradient(90deg, #67E8F9 0%, #A78BFA 55%, #F0ABFC 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero p { color: var(--muted); margin: 6px 0 0; font-size: .95rem; }
-.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-.badge { font-size: .78rem; padding: 2px 10px; border-radius: 6px; font-weight: 500; }
-.b-green { color: var(--green); background: rgba(52,211,153,.12); }
-.b-amber { color: var(--amber); background: rgba(251,191,36,.12); }
-.b-gray { color: var(--muted); background: rgba(148,163,184,.12); }
-.b-blue { color: var(--cyan); background: rgba(34,211,238,.12); }
-.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 12px 0 18px; }
+.pill { background: transparent; color: var(--text); border: 1px solid #3A3A3A; border-radius: 999px;
+  padding: 4px 12px; font: inherit; font-size: .8rem; cursor: pointer; }
+.pill:hover { border-color: var(--gold); }
+button.pill[aria-pressed="true"] { border-color: var(--text); color: #0A0A0A; background: var(--text); }
+select, input[type=range], input[type=search] { width: 100%; accent-color: var(--gold); }
+input[type=checkbox] { accent-color: var(--gold); }
+select, input[type=search] { background: transparent; color: var(--text); border: 1px solid #3A3A3A; border-radius: 999px;
+  padding: 8px 14px; font: inherit; }
+select option { background: var(--panel); }
+select:focus, input[type=search]:focus { outline: none; border-color: var(--gold); }
+.seg { display: flex; border: 1px solid #3A3A3A; border-radius: 999px; overflow: hidden; }
+.seg .pill { flex: 1; border: 0; border-radius: 999px; padding: 6px 0; }
+.check { display: flex; gap: 8px; align-items: center; margin-top: 18px; font-size: .9rem; }
+.note { color: var(--muted); font-size: .75rem; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.hero { position: relative; overflow: hidden; padding: 56px 0 44px; margin-bottom: 22px; border-bottom: 1px solid var(--rule); }
+/* Thin gold line geometry, drawn with plain borders. */
+.hero::before, .hero::after { content: ""; position: absolute; border: 1px solid var(--gold); transform: rotate(45deg); pointer-events: none; }
+.hero::before { width: 340px; height: 340px; right: 90px; top: -200px; }
+.hero::after { width: 340px; height: 340px; right: -110px; top: -40px; }
+.hero > * { position: relative; z-index: 1; max-width: 62%; }
+@media (max-width: 900px) { .hero::before, .hero::after { opacity: .35; } .hero > * { max-width: none; } }
+.hero h1 { margin: 0; font: 600 2.5rem/1.1 var(--display); letter-spacing: -.025em; color: var(--text); }
+.hero p { color: var(--muted); margin: 14px 0 0; font-size: .95rem; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.badge { font-size: .75rem; padding: 3px 12px; border-radius: 999px; border: 1px solid currentColor; }
+.b-green { color: var(--green); }
+.b-amber { color: var(--gold); }
+.b-gray, .b-blue { color: var(--muted); }
+main > #body > h3 { font-size: 1.7rem; color: var(--text); }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 16px 0 26px;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 @media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-.card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--panel); min-width: 0; }
-.card .k { color: var(--muted); font-size: .8rem; }
-.card .v { font-size: 1.6rem; font-weight: 600; }
+.card { padding: 16px 18px; min-width: 0; border-left: 1px solid var(--rule); }
+.card:first-child, .metrics .card { border-left: 0; }
+.card .k { color: var(--muted); font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; }
+.card .v { font: 500 1.75rem/1.3 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-top: 4px; }
 .card .d { font-size: .8rem; }
 .up { color: var(--green); } .down { color: var(--red); }
-.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; overflow-x: auto; }
-.tab { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font: inherit;
-  padding: 8px 12px; cursor: pointer; white-space: nowrap; }
-.tab[aria-selected="true"] { color: var(--cyan); border-bottom-color: var(--cyan); }
+.tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--rule); margin-bottom: 18px; overflow-x: auto; overflow-y: hidden; }
+.tab { background: none; border: 0; border-bottom: 1px solid transparent; margin-bottom: -1px; color: var(--muted); font: inherit;
+  font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; padding: 10px 14px; cursor: pointer; white-space: nowrap; }
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { color: var(--gold); border-bottom-color: var(--gold); }
 .cap { color: var(--muted); font-size: .8rem; margin-top: 6px; }
-.mood { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; }
+h4 { font-size: 1.25rem; }
+.mood { display: grid; grid-template-columns: 3fr 2fr; gap: 32px; }
 @media (max-width: 1100px) { .mood { grid-template-columns: 1fr; } }
-.tbl { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.tbl { width: 100%; overflow-x: auto; border-top: 1px solid var(--rule); }
 table { border-collapse: collapse; width: 100%; font-size: .85rem; }
-th { background: var(--head); color: var(--muted); font-weight: 500; text-align: left; }
-th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 400; font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; text-align: left; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 10px 0 16px; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 10px 0 16px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .empty { color: var(--muted); padding: 12px 0; }
 </style>
 </head>
 <body>
 <div class="layout">
   <aside>
-    <h2>◉ Sentiment Radar</h2>
+    <h2>Sentiment Radar</h2>
     <label class="f" for="search">Search</label>
     <input type="search" id="search" list="all-tickers" placeholder="Ticker or company, e.g. NVDA or Nvidia" autocomplete="off">
     <datalist id="all-tickers"></datalist>
@@ -150,7 +161,7 @@ function renderControls() {
 
 function renderBadges() {
   const b = (cls, text) => el("span", { class: `badge ${cls}` }, text);
-  const badges = [S.llm_live ? b("b-green", "⚡ LLM scoring live")
+  const badges = [S.llm_live ? b("b-green", "LLM scoring live")
     : S.finbert ? b("b-amber", "LLM paused · FinBERT scores new headlines")
     : b("b-gray", "Sentiment scoring paused")];
   const st = T?.status?.state;

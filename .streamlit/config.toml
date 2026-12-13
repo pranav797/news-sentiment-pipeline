@@ -21,29 +21,29 @@ toolbarMode = "viewer"
 [browser]
 gatherUsageStats = false
 
-# "Midnight Aurora": deep navy, electric cyan accents, mint/rose for sentiment.
+# Black and gold: near-black surfaces, gold accent, muted green/red for sentiment.
 [theme]
 base = "dark"
-primaryColor = "#22D3EE"
-backgroundColor = "#0A0E1A"
-secondaryBackgroundColor = "#121A2E"
-textColor = "#E2E8F0"
-greenColor = "#34D399"
-redColor = "#FB7185"
-blueColor = "#22D3EE"
-violetColor = "#A78BFA"
-orangeColor = "#FBBF24"
-linkColor = "#67E8F9"
-borderColor = "#1E2A45"
-dataframeBorderColor = "#1E2A45"
-dataframeHeaderBackgroundColor = "#16203A"
+primaryColor = "#C9A54C"
+backgroundColor = "#0A0A0A"
+secondaryBackgroundColor = "#121212"
+textColor = "#E8E6E1"
+greenColor = "#7FB77E"
+redColor = "#D46A5E"
+blueColor = "#8F8A80"
+violetColor = "#8F8A80"
+orangeColor = "#C9A54C"
+linkColor = "#D9BC6A"
+borderColor = "#262626"
+dataframeBorderColor = "#262626"
+dataframeHeaderBackgroundColor = "#171717"
 showWidgetBorder = true
-baseRadius = "0.75rem"
+baseRadius = "full"
 font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
-headingFont = "Space Grotesk:https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap"
+headingFont = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&display=swap"
 codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
-chartCategoricalColors = ["#22D3EE", "#A78BFA", "#34D399", "#FB7185", "#FBBF24"]
+chartCategoricalColors = ["#C9A54C", "#E8E6E1", "#7FB77E", "#D46A5E", "#8F8A80"]
 
 [theme.sidebar]
-backgroundColor = "#0D1324"
-secondaryBackgroundColor = "#16203A"
+backgroundColor = "#0E0E0E"
+secondaryBackgroundColor = "#171717"

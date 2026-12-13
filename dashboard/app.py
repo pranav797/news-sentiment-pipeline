@@ -51,10 +51,10 @@ from config import DATA_DIR, ENABLE_FINBERT, PRICE_INTERVAL, WATCHLIST  # noqa: 
 from db import get_readonly_connection  # noqa: E402
 from llm_switch import is_llm_enabled  # noqa: E402
 
-# "Midnight Aurora" palette, matching .streamlit/config.toml.
-POSITIVE_COLOR = "#34D399"
-NEGATIVE_COLOR = "#FB7185"
-PRICE_COLOR = "#22D3EE"
+# Black and gold palette, matching .streamlit/config.toml.
+POSITIVE_COLOR = "#7FB77E"
+NEGATIVE_COLOR = "#D46A5E"
+PRICE_COLOR = "#C9A54C"
 
 logger = logging.getLogger(__name__)
 
@@ -302,19 +302,6 @@ def build_price_sentiment_chart(
 
     prices = frame.dropna(subset=["close"])
     if not prices.empty:
-        figure.add_trace(  # soft glow beneath the price line
-            go.Scatter(
-                x=prices["time_bucket"],
-                y=prices["close"],
-                mode="lines",
-                line=dict(color=PRICE_COLOR, width=9),
-                opacity=0.12,
-                hoverinfo="skip",
-                showlegend=False,
-                connectgaps=True,
-            ),
-            secondary_y=False,
-        )
         figure.add_trace(
             go.Scatter(
                 x=prices["time_bucket"],
@@ -402,13 +389,13 @@ def build_price_sentiment_chart(
         title_text="Time (UTC)",
         showgrid=False,
         showline=True,
-        linecolor="rgba(148,163,184,0.3)",
+        linecolor="rgba(143,138,128,0.3)",
     )
     figure.update_yaxes(
         title_text="Price ($)",
         secondary_y=False,
         showgrid=True,
-        gridcolor="rgba(148,163,184,0.12)",
+        gridcolor="rgba(143,138,128,0.12)",
         zeroline=False,
     )
     figure.update_yaxes(
@@ -418,7 +405,7 @@ def build_price_sentiment_chart(
         secondary_y=True,
         showgrid=False,
         zeroline=True,
-        zerolinecolor="rgba(148,163,184,0.35)",
+        zerolinecolor="rgba(143,138,128,0.35)",
     )
     return figure
 
@@ -462,11 +449,11 @@ def build_mood_map(mood: pd.DataFrame) -> go.Figure:
             ),
             marker=dict(
                 colors=scores,
-                colorscale=[(0, NEGATIVE_COLOR), (0.5, "#334155"), (1, POSITIVE_COLOR)],
+                colorscale=[(0, NEGATIVE_COLOR), (0.5, "#2A2722"), (1, POSITIVE_COLOR)],
                 cmin=-1,
                 cmax=1,
-                cornerradius=6,
-                line=dict(color="#0A0E1A", width=2),
+                cornerradius=0,
+                line=dict(color="#0A0A0A", width=2),
                 colorbar=dict(title="Sentiment", tickvals=[-1, -0.5, 0, 0.5, 1], thickness=12),
             ),
             root_color="rgba(0,0,0,0)",
@@ -482,21 +469,16 @@ def build_mood_map(mood: pd.DataFrame) -> go.Figure:
 # Static styling for the header only (our own markup, no user data).
 HERO_CSS = """
 <style>
-.hero {
-  padding: 1.4rem 1.6rem; margin-bottom: 0.6rem; border-radius: 1rem;
-  border: 1px solid #1E2A45;
-  background:
-    radial-gradient(120% 160% at 0% 0%, rgba(34,211,238,0.20) 0%,
-      rgba(167,139,250,0.12) 40%, rgba(10,14,26,0) 72%),
-    #0F1628;
-}
-.hero-title {
-  font-family: "Space Grotesk", sans-serif; font-weight: 700;
-  font-size: 2.2rem; line-height: 1.15;
-  background: linear-gradient(90deg, #67E8F9 0%, #A78BFA 55%, #F0ABFC 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.hero-sub { color: #94A3B8; margin-top: 0.4rem; font-size: 0.95rem; }
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&display=swap");
+.hero { position: relative; overflow: hidden; padding: 2.6rem 0 2.2rem; margin-bottom: 1rem;
+  border-bottom: 1px solid #3A3122; }
+.hero::before, .hero::after { content: ""; position: absolute; border: 1px solid #C9A54C;
+  transform: rotate(45deg); pointer-events: none; }
+.hero::before { width: 340px; height: 340px; right: 90px; top: -200px; }
+.hero::after { width: 340px; height: 340px; right: -110px; top: -40px; }
+.hero > div { position: relative; z-index: 1; max-width: 62%; }
+.hero-title { font-family: Manrope, sans-serif; font-weight: 600; letter-spacing: -0.025em; font-size: 2.5rem; line-height: 1.1; color: #ECE9E2; }
+.hero-sub { color: #8F8A80; margin-top: 0.9rem; font-size: 0.95rem; }
 </style>
 """
 

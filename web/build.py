@@ -31,8 +31,8 @@ for name in list(logging.root.manager.loggerDict):
 # Dark styling without embedding a full Plotly template (~10 KB) in every figure.
 THEME = dict(
     template="none",
-    font=dict(family="Inter, sans-serif", color="#E2E8F0"),
-    hoverlabel=dict(bgcolor="#121A2E", bordercolor="#1E2A45", font=dict(color="#E2E8F0")),
+    font=dict(family="Inter, sans-serif", color="#E8E6E1"),
+    hoverlabel=dict(bgcolor="#121212", bordercolor="#C9A54C", font=dict(color="#E8E6E1")),
 )
 
 
